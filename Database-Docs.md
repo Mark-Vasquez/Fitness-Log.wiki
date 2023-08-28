@@ -71,3 +71,5 @@ Enum exercise_resistance values: barbell, body_weight, dumbell, machine
 * The workout_template and workout_session tables serve distinct purposes: templates define a pre-defined workout structure, while sessions represent completed workouts.
 * The relationships between tables are maintained through foreign key references and allow efficient data retrieval and organization.
 * The use of enums for exercise_muscle and exercise_resistance provides a standardized way to categorize exercises by muscle groups and resistance types.
+
+<img width="820" alt="Screenshot 2023-08-28 at 5 47 36 AM" src="https://github.com/Mark-Vasquez/Fitness-Log/assets/77997367/57a040c4-3fd1-49a6-9fe5-eb7aed04d0f9">
