@@ -66,3 +66,8 @@ Enum exercise_resistance values: barbell, body_weight, dumbell, machine
 | exercise_id   | integer     | Foreign key linking to an exercise.              |
 | reps          | integer     | Number of repetitions in the exercise set.       |
 | weight        | decimal(4, 1) | Weight used in the exercise set.                |
+
+The schema includes tables for workout programs, workout templates, workout template exercises, workout sessions, session exercises, exercises, and exercise sets.
+The workout_template and workout_session tables serve distinct purposes: templates define a pre-defined workout structure, while sessions represent completed workouts.
+The relationships between tables are maintained through foreign key references and allow efficient data retrieval and organization.
+The use of enums for exercise_muscle and exercise_resistance provides a standardized way to categorize exercises by muscle groups and resistance types.
