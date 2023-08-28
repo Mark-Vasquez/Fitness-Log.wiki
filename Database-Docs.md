@@ -1,77 +1,68 @@
-Table program { // Example: "Push/Pull/Legs Split"
-  id integer [primary key]
-  program_name varchar (255)
-  schedule_days varchar (255) // Su/M/Tu/W/Th/F/Sa
-}
-Ref: program.id < workout_template.program_id
-// program has many workouts
+# Fitness Log App Database Schema
 
-Table workout_template { // Example: "Push Day"
-  id integer [primary key]
-  workout_name varchar (255)
-  program_id integer
-}
-// workout_template has many exercises
+This documentation outlines the database schema for the Fitness Log app, designed to help users log and track their workouts.
 
-Table workout_template_exercise {
-  id integer [primary key]
-  workout_template_id integer
-  exercise_id integer
-}
-Ref: workout_template.id < workout_template_exercise.workout_template_id
-Ref: exercise.id < workout_template_exercise.exercise_id
+## Table: program
 
+| Column        | Type        | Description                                      |
+|---------------|-------------|--------------------------------------------------|
+| id (PK)       | integer     | Unique identifier for the workout program.       |
+| program_name  | varchar(255)| Name of the workout program.                    |
+| schedule_days | varchar(255)| Days when the program is scheduled.             |
 
-Table workout_session { // Example: "Push Day 8/12/23"
-  id integer [primary key]
-  workout_name varchar (255)
-  program_id integer
-  is_completed boolean [default: false]
-  duration integer [default: null]
-  created_at timestamp [default: null]
-  completed_at timestamp [default: null]
-}
-// workout_session has many exercises
+## Table: workout_template
 
-Table workout_session_exercise {
-  id integer [primary key]
-  workout_session_id integer
-  exercise_id integer
-}
-Ref: workout_session.id < workout_session_exercise.workout_session_id
-Ref: exercise.id < workout_session_exercise.exercise_id
+| Column        | Type        | Description                                      |
+|---------------|-------------|--------------------------------------------------|
+| id (PK)       | integer     | Unique identifier for the workout template.      |
+| workout_name  | varchar(255)| Name of the workout template.                   |
+| program_id    | integer     | Foreign key to associate with a program.         |
 
+## Table: workout_template_exercise
 
-Table exercise { // Exmaple: "Bench Press"
-  id integer [primary key]
-  exercise_name varchar (255)
-  exercise_muscle exercise_muscle
-  exercise_resistance exercise_resistance
-}
-Ref: exercise.id < exercise_set.exercise_id
-// exercise has many exercise_set
-// exercise has many workouts
+| Column             | Type        | Description                                  |
+|--------------------|-------------|----------------------------------------------|
+| id (PK)            | integer     | Unique identifier for the template exercise. |
+| workout_template_id| integer     | Foreign key linking to workout_template.    |
+| exercise_id        | integer     | Foreign key linking to an exercise.         |
 
-enum exercise_muscle {
-  abs
-  arms
-  back
-  chest
-  legs
-  shoulders
-}
+## Table: workout_session
 
-enum exercise_resistance {
-  barbell
-  body_weight
-  dumbell
-  machine
-}
+| Column         | Type        | Description                                      |
+|----------------|-------------|--------------------------------------------------|
+| id (PK)        | integer     | Unique identifier for the workout session.       |
+| workout_name   | varchar(255)| Name of the workout session.                    |
+| program_id     | integer     | Foreign key linking to a program.               |
+| is_completed   | boolean     | Indicates if the session is completed. Default: false |
+| duration       | integer     | Duration of the session in minutes. Default: null |
+| created_at     | timestamp   | Timestamp of session creation. Default: null     |
+| completed_at   | timestamp   | Timestamp of session completion. Default: null   |
 
-Table exercise_set {
-  id integer [primary key]
-  exercise_id integer
-  reps integer
-  weight decimal (4, 1)
-}
+## Table: workout_session_exercise
 
+| Column               | Type        | Description                                |
+|----------------------|-------------|--------------------------------------------|
+| id (PK)              | integer     | Unique identifier for the session exercise.|
+| workout_session_id   | integer     | Foreign key linking to workout_session.    |
+| exercise_id          | integer     | Foreign key linking to an exercise.       |
+
+## Table: exercise
+
+| Column            | Type        | Description                                       |
+|-------------------|-------------|---------------------------------------------------|
+| id (PK)           | integer     | Unique identifier for the exercise.               |
+| exercise_name     | varchar(255)| Name of the exercise.                            |
+| exercise_muscle   | exercise_muscle | Enum representing muscle targeted by exercise. |
+| exercise_resistance| exercise_resistance | Enum representing exercise resistance type.  |
+
+Enum exercise_muscle values: abs, arms, back, chest, legs, shoulders
+Enum exercise_resistance values: barbell, body_weight, dumbell, machine
+
+## Table: exercise_set
+
+| Column        | Type        | Description                                      |
+|---------------|-------------|--------------------------------------------------|
+| id (PK)       | integer     | Unique identifier for the exercise set.          |
+| exercise_id   | integer     | Foreign key linking to an exercise.              |
+| reps          | integer     | Number of repetitions in the exercise set.       |
+| weight        | decimal(4, 1) | Weight used in the exercise set.                |
