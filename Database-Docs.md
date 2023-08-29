@@ -89,6 +89,32 @@
 
 ---
 
+## Enums
+
+### `exercise_muscle`
+
+| Value     |
+|-----------|
+| abs       |
+| arms      |
+| back      |
+| chest     |
+| legs      |
+| shoulders |
+
+---
+
+### `exercise_resistance`
+
+| Value      |
+|------------|
+| barbell    |
+| body_weight|
+| dumbell    |
+| machine    |
+
+---
+
 ## `exercise_set`
 
 | Column Name        | Data Type  | Details                              |
