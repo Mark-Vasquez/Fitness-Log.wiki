@@ -98,7 +98,7 @@
 
 * `exercise` has many `exercise_sets`
 * `exercise` can be part of many `workout_templates` and `workout_sessions` through `workout_template_exercise` and `workout_session_exercise`, respectively
-* `is_default = true` are popular exercises that cannot be deleted but users
+* `is_default = true` are popular exercises that cannot be deleted by users
 
 ---
 
