@@ -5,8 +5,8 @@
 | Column Name   | Data Type  | Details                           |
 |---------------|------------|-----------------------------------|
 | id            | integer    | primary key                       |
-| name          | string     | not null                          |
-| schedule_days | string     | e.g., "Su/M/Tu/W/Th/F/Sa"         |
+| name          | varchar(255)| not null                         |
+| schedule_days | varchar(255)| e.g., "Su/M/Tu/W/Th/F/Sa"         |
 | created_at    | datetime   | not null                          |
 | updated_at    | datetime   | not null                          |
 
@@ -19,7 +19,7 @@
 | Column Name   | Data Type  | Details                              |
 |---------------|------------|--------------------------------------|
 | id            | integer    | primary key                          |
-| name          | string     | not null                             |
+| name          | varchar(255)| not null                             |
 | program_id    | integer    | not null, foreign key                |
 | position      | integer    | for ordering                         |
 | created_at    | datetime   | not null                             |
@@ -49,8 +49,8 @@
 |--------------------|------------|--------------------------------------|
 | id                 | integer    | primary key                          |
 | workout_template_id| integer    | not null, foreign key                |
-| is_completed       | boolean    |                                      |
-| duration_minutes   | integer    |                                      |
+| is_completed       | boolean    | default: false                       |
+| duration_minutes   | integer    | default: 0                           |
 | started_at         | datetime   |                                      |
 | completed_at       | datetime   |                                      |
 | created_at         | datetime   | not null                             |
@@ -75,14 +75,14 @@
 
 ## `exercise`
 
-| Column Name        | Data Type  | Details                                              |
-|--------------------|------------|------------------------------------------------------|
-| id                 | integer    | primary key                                          |
-| name               | string     | not null                                             |
-| exercise_muscle    | enum       | abs, arms, back, chest, legs, shoulders              |
-| exercise_resistance| enum       | barbell, body_weight, dumbell, machine               |
-| created_at         | datetime   | not null                                             |
-| updated_at         | datetime   | not null                                             |
+| Column Name        | Data Type        | Details                                  |
+|--------------------|------------------|------------------------------------------|
+| id                 | integer          | primary key                              |
+| name               | varchar(255)     | not null                                 |
+| exercise_muscle    | enum             | abs, arms, back, chest, legs, shoulders  |
+| exercise_resistance| enum             | barbell, body_weight, dumbell, machine   |
+| created_at         | datetime         | not null                                 |
+| updated_at         | datetime         | not null                                 |
 
 * `exercise` has many `exercise_sets`
 * `exercise` can be part of many `workout_templates` and `workout_sessions`
@@ -121,8 +121,8 @@
 |--------------------|------------|--------------------------------------|
 | id                 | integer    | primary key                          |
 | exercise_id        | integer    | not null, foreign key                |
-| reps               | integer    |                                      |
-| weight             | float      |                                      |
+| reps               | integer    | default: 0                           |
+| weight             | float      | default: 0.0                         |
 | created_at         | datetime   | not null                             |
 | updated_at         | datetime   | not null                             |
 
@@ -133,4 +133,3 @@
 ## Schema Visualization
 
 <img width="1121" alt="Screenshot 2023-08-28 at 6 10 31 PM" src="https://github.com/Mark-Vasquez/Fitness-Log/assets/77997367/eb4c5653-a7df-460f-8902-23e5d948741d">
-
