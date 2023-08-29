@@ -75,10 +75,12 @@
 | id                 | integer    | primary key                  |
 | workout_session_id | integer    | not null, foreign key        |
 | exercise_id        | integer    | not null, foreign key        |
+| position           | integer    | not null, foreign key        |
 | created_at         | timestamp  | not null                     |
 | updated_at         | timestamp  | not null                     |
 
 * When an exercise is added to the workout_session
+* Represents the exercises and their position within the associated session
 
 ---
 
