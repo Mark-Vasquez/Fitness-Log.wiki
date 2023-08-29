@@ -92,11 +92,13 @@
 | name               | varchar(255)     | not null                                 |
 | exercise_muscle    | enum             | exercise_muscle                          |
 | exercise_resistance| enum             | exercise_resistance                      |
+| is_default         | boolean          | default: false                           |
 | created_at         | timestamp        | not null                                 |
 | updated_at         | timestamp        | not null                                 |
 
 * `exercise` has many `exercise_sets`
 * `exercise` can be part of many `workout_templates` and `workout_sessions` through `workout_template_exercise` and `workout_session_exercise`, respectively
+* `is_default = true` are popular exercises that cannot be deleted but users
 
 ---
 
