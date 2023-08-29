@@ -128,7 +128,7 @@
 
 * `exercise_set` belongs to an `exercise`
 
---
+---
 
 ## `Schema Visualization`
 
