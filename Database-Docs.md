@@ -40,10 +40,12 @@
 | id                  | integer    | primary key                  |
 | workout_template_id | integer    | not null, foreign key        |
 | exercise_id         | integer    | not null, foreign key        |
+| position            | integer    | not null, foreign key        |
 | created_at          | timestamp  | not null                     |
 | updated_at          | timestamp  | not null                     |
 
 * When an exercise is added to the workout template
+* Represents the exercises and their position within the associated template
 
 ---
 
