@@ -136,7 +136,7 @@
 | id                 | integer    | primary key                          |
 | exercise_id        | integer    | not null, foreign key                |
 | reps               | integer    | default: 0                           |
-| weight             | float      | default: 0.0                         |
+| weight             | decimal(4,1)| default: 0.0                         |
 | created_at         | timestamp  | not null                             |
 | updated_at         | timestamp  | not null                             |
 
