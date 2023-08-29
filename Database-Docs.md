@@ -6,7 +6,7 @@
 |---------------|------------|-----------------------------------|
 | id            | integer    | primary key                       |
 | name          | varchar(255)| not null                         |
-| schedule_days | varchar(255)| e.g., "Su/M/Tu/W/Th/F/Sa"         |
+| schedule_days | varchar(255)| e.g., "Su,M,Tu,W,Th,F,Sa"         |
 | created_at    | timestamp  | not null                          |
 | updated_at    | timestamp  | not null                          |
 
@@ -29,6 +29,7 @@
 * `workout_template` belongs to a `program`
 * `workout_template` has many `workout_sessions`
 * `workout_template` has many `exercises` through `workout_template_exercise`
+* Example: "Chest Day Template"
 
 ---
 
@@ -42,6 +43,8 @@
 | created_at          | timestamp  | not null                     |
 | updated_at          | timestamp  | not null                     |
 
+* When an exercise is added to the workout template
+
 ---
 
 ## `workout_session`
@@ -51,14 +54,15 @@
 | id                 | integer    | primary key                          |
 | workout_template_id| integer    | not null, foreign key                |
 | is_completed       | boolean    | default: false                       |
-| duration_minutes   | integer    | default: 0                           |
-| started_at         | timestamp  |                                      |
-| completed_at       | timestamp  |                                      |
+| duration_minutes   | integer    | default: null                        |
+| started_at         | timestamp  | default: null                        |
+| completed_at       | timestamp  | default: null                        |
 | created_at         | timestamp  | not null                             |
 | updated_at         | timestamp  | not null                             |
 
 * `workout_session` belongs to a `workout_template`
 * `workout_session` has many `exercises` through `workout_session_exercise`
+* Example: "Chest Day: 8/12/22"
 
 ---
 
@@ -72,6 +76,8 @@
 | created_at         | timestamp  | not null                     |
 | updated_at         | timestamp  | not null                     |
 
+* When an exercise is added to the workout_session
+
 ---
 
 ## `exercise`
@@ -80,13 +86,13 @@
 |--------------------|------------------|------------------------------------------|
 | id                 | integer          | primary key                              |
 | name               | varchar(255)     | not null                                 |
-| exercise_muscle    | enum             | abs, arms, back, chest, legs, shoulders  |
-| exercise_resistance| enum             | barbell, body_weight, dumbell, machine   |
+| exercise_muscle    | enum             | exercise_muscle                          |
+| exercise_resistance| enum             | exercise_resistance                      |
 | created_at         | timestamp        | not null                                 |
 | updated_at         | timestamp        | not null                                 |
 
 * `exercise` has many `exercise_sets`
-* `exercise` can be part of many `workout_templates` and `workout_sessions`
+* `exercise` can be part of many `workout_templates` and `workout_sessions` through `workout_template_exercise` and `workout_session_exercise`, respectively
 
 ---
 
@@ -111,8 +117,9 @@
 |------------|
 | barbell    |
 | body_weight|
-| dumbell    |
+| dumbbell   |
 | machine    |
+| other      |
 
 ---
 
