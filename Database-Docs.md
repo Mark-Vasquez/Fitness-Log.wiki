@@ -41,7 +41,7 @@
 
 ---
 
-### `workout_exercise_template`
+### `workout_exercise_template` (Join Table)
 
 | Column Name            | Data Type | Details                        |
 |------------------------|-----------|--------------------------------|
@@ -110,7 +110,7 @@ Represents the exercises and their position within the associated `workout_templ
 
 ---
 
-### `workout_exercise_session`
+### `workout_exercise_session` (Join Table)
 
 | Column Name             | Data Type | Details                          |
 |-------------------------|-----------|----------------------------------|
