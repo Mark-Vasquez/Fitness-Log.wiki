@@ -15,7 +15,7 @@
 | created_at      | timestamp      | non-null                            |
 | updated_at      | timestamp      | non-null                            |
 
-*Example:* "Push/Pull/Legs Split"
+*Example:* "Bodybuilding Program"
 
 `program` has many `workout_templates`.
 
