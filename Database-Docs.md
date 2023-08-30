@@ -167,3 +167,9 @@ Create an `exercise_session_set` for the `workout_session_exercise` based on the
 - dumbbell
 - machine
 - other
+
+---
+
+## Schema Visualization
+
+<img width="902" alt="Screenshot 2023-08-30 at 1 02 02 AM" src="https://github.com/Mark-Vasquez/Fitness-Log/assets/77997367/ae1bf4e9-ad25-4ee4-8631-f2402e21865a">
