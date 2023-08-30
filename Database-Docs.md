@@ -6,14 +6,14 @@
 
 ### `program`
 
-| Column Name     | Data Type      | Details                           |
-|-----------------|----------------|-----------------------------------|
-| id              | integer        | primary key                       |
-| name            | varchar(255)   |                                   |
-| schedule_days   | varchar(255)   | e.g., "Su,M,Tu,W,Th,F,Sa"         |
-| is_deleted      | boolean        | default: false                    |
-| created_at      | timestamp      |                                   |
-| updated_at      | timestamp      |                                   |
+| Column Name     | Data Type      | Details                             |
+|-----------------|----------------|-------------------------------------|
+| id              | integer        | primary key, non-null               |
+| name            | varchar(255)   | non-null                            |
+| schedule_days   | varchar(255)   | e.g., "Su,M,Tu,W,Th,F,Sa", non-null |
+| is_deleted      | boolean        | default: false, non-null            |
+| created_at      | timestamp      | non-null                            |
+| updated_at      | timestamp      | non-null                            |
 
 *Example:* "Push/Pull/Legs Split"
 
@@ -23,15 +23,15 @@
 
 ### `workout_template`
 
-| Column Name     | Data Type      | Details                       |
-|-----------------|----------------|-------------------------------|
-| id              | integer        | primary key                   |
-| name            | varchar(255)   |                               |
-| program_id      | integer        | foreign key                   |
-| position        | integer        |                               |
-| is_deleted      | boolean        | default: false                |
-| created_at      | timestamp      |                               |
-| updated_at      | timestamp      |                               |
+| Column Name     | Data Type      | Details                            |
+|-----------------|----------------|------------------------------------|
+| id              | integer        | primary key, non-null              |
+| name            | varchar(255)   | non-null                           |
+| program_id      | integer        | foreign key, non-null              |
+| position        | integer        | non-null                           |
+| is_deleted      | boolean        | default: false, non-null           |
+| created_at      | timestamp      | non-null                           |
+| updated_at      | timestamp      | non-null                           |
 
 *Example:* "Push Day"
 
@@ -43,14 +43,14 @@
 
 ### `workout_exercise_template`
 
-| Column Name            | Data Type | Details                  |
-|------------------------|-----------|--------------------------|
-| id                     | integer   | primary key              |
-| workout_template_id    | integer   | foreign key              |
-| exercise_id            | integer   | foreign key              |
-| position               | integer   |                          |
-| created_at             | timestamp |                          |
-| updated_at             | timestamp |                          |
+| Column Name            | Data Type | Details                        |
+|------------------------|-----------|--------------------------------|
+| id                     | integer   | primary key, non-null          |
+| workout_template_id    | integer   | foreign key, non-null          |
+| exercise_id            | integer   | foreign key, non-null          |
+| position               | integer   | non-null                       |
+| created_at             | timestamp | non-null                       |
+| updated_at             | timestamp | non-null                       |
 
 Represents the exercises and their position within the associated `workout_template`.
 
@@ -58,16 +58,16 @@ Represents the exercises and their position within the associated `workout_templ
 
 ### `exercise_template`
 
-| Column Name           | Data Type              | Details               |
-|-----------------------|------------------------|-----------------------|
-| id                    | integer                | primary key           |
-| name                  | varchar(255)           |                       |
-| exercise_muscle       | exercise_muscle enum   |                       |
-| exercise_resistance   | exercise_resistance enum |                      |
-| is_default            | boolean                | default: false       |
-| is_deleted            | boolean                | default: false       |
-| created_at            | timestamp              |                       |
-| updated_at            | timestamp              |                       |
+| Column Name           | Data Type               | Details                    |
+|-----------------------|-------------------------|----------------------------|
+| id                    | integer                 | primary key, non-null      |
+| name                  | varchar(255)            | non-null                   |
+| exercise_muscle       | exercise_muscle enum    | non-null                   |
+| exercise_resistance   | exercise_resistance enum| non-null                   |
+| is_default            | boolean                 | default: false, non-null  |
+| is_deleted            | boolean                 | default: false, non-null  |
+| created_at            | timestamp               | non-null                   |
+| updated_at            | timestamp               | non-null                   |
 
 *Example:* "Bench Press Template"
 
@@ -79,30 +79,30 @@ Represents the exercises and their position within the associated `workout_templ
 
 ### `set_template`
 
-| Column Name           | Data Type  | Details                       |
-|-----------------------|------------|-------------------------------|
-| id                    | integer    | primary key                   |
-| exercise_template_id  | integer    | foreign key                   |
-| reps                  | integer    |                               |
-| weight                | decimal(4,1)|                               |
-| position              | integer    |                               |
-| created_at            | timestamp  |                               |
-| updated_at            | timestamp  |                               |
+| Column Name           | Data Type  | Details                        |
+|-----------------------|------------|--------------------------------|
+| id                    | integer    | primary key, non-null          |
+| exercise_template_id  | integer    | foreign key, non-null          |
+| reps                  | integer    | non-null                       |
+| weight                | decimal(4,1)| non-null                       |
+| position              | integer    | non-null                       |
+| created_at            | timestamp  | non-null                       |
+| updated_at            | timestamp  | non-null                       |
 
 ---
 
 ### `workout_session`
 
-| Column Name       | Data Type  | Details                       |
-|-------------------|------------|-------------------------------|
-| id                | integer    | primary key                   |
-| workout_template_id | integer   | foreign key                   |
-| is_completed      | boolean    | default: false                |
-| duration_minutes  | integer    | default: null                 |
-| started_at        | timestamp  | default: null                 |
-| completed_at      | timestamp  | default: null                 |
-| created_at        | timestamp  |                               |
-| updated_at        | timestamp  |                               |
+| Column Name       | Data Type  | Details                                |
+|-------------------|------------|----------------------------------------|
+| id                | integer    | primary key, non-null                  |
+| workout_template_id | integer   | foreign key, non-null                  |
+| is_completed      | boolean    | default: false, non-null               |
+| duration_minutes  | integer    | nullable                               |
+| started_at        | timestamp  | nullable, default: null                |
+| completed_at      | timestamp  | nullable, default: null                |
+| created_at        | timestamp  | non-null                               |
+| updated_at        | timestamp  | non-null                               |
 
 *Example:* "Push Day: Session 8/12/23"
 
@@ -112,14 +112,14 @@ Represents the exercises and their position within the associated `workout_templ
 
 ### `workout_exercise_session`
 
-| Column Name             | Data Type | Details                 |
-|-------------------------|-----------|-------------------------|
-| id                      | integer   | primary key             |
-| workout_session_id      | integer   | foreign key             |
-| exercise_template_id    | integer   | foreign key             |
-| position                | integer   |                         |
-| created_at              | timestamp |                         |
-| updated_at              | timestamp |                         |
+| Column Name             | Data Type | Details                          |
+|-------------------------|-----------|----------------------------------|
+| id                      | integer   | primary key, non-null            |
+| workout_session_id      | integer   | foreign key, non-null            |
+| exercise_template_id    | integer   | foreign key, non-null            |
+| position                | integer   | non-null                         |
+| created_at              | timestamp | non-null                         |
+| updated_at              | timestamp | non-null                         |
 
 `workout_exercise_session` has many `exercise_session_sets`.
 
@@ -127,15 +127,15 @@ Represents the exercises and their position within the associated `workout_templ
 
 ### `exercise_session_set`
 
-| Column Name                  | Data Type  | Details               |
-|-----------------------------|------------|-----------------------|
-| id                          | integer    | primary key           |
-| workout_session_exercise_id | integer    | foreign key           |
-| reps                        | integer    |                       |
-| weight                      | decimal(4,1)|                       |
-| position                    | integer    |                       |
-| created_at                  | timestamp  |                       |
-| updated_at                  | timestamp  |                       |
+| Column Name                  | Data Type  | Details                    |
+|-----------------------------|------------|----------------------------|
+| id                          | integer    | primary key, non-null      |
+| workout_session_exercise_id | integer    | foreign key, non-null      |
+| reps                        | integer    | non-null                   |
+| weight                      | decimal(4,1)| non-null                   |
+| position                    | integer    | non-null                   |
+| created_at                  | timestamp  | non-null                   |
+| updated_at                  | timestamp  | non-null                   |
 
 ---
 
