@@ -92,6 +92,7 @@ Represents the `exercise_templates` and their position within the associated `wo
 | updated_at            | timestamp  | non-null                       |
 
 Many `set_templates` belong to an `exercise_template`
+
 ---
 
 ### `workout_session`
