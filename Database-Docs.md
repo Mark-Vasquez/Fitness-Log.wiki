@@ -17,7 +17,7 @@
 
 *Example:* "Bodybuilding Program"
 
-* `program` has many `workout_templates`
+A `program` has many `workout_templates`
 
 ---
 
@@ -34,6 +34,7 @@
 | updated_at      | timestamp      | non-null                           |
 
 *Example:* "Chest Day"
+Many `workout_templates` belong to one `program`
 
 `workout_template` has many `exercise_templates` through `workout_exercise_templates`
 
@@ -47,12 +48,12 @@
 |------------------------|-----------|--------------------------------|
 | id                     | integer   | primary key, non-null          |
 | workout_template_id    | integer   | foreign key, non-null          |
-| exercise_id            | integer   | foreign key, non-null          |
+| exercise_template_id   | integer   | foreign key, non-null          |
 | position               | integer   | non-null                       |
 | created_at             | timestamp | non-null                       |
 | updated_at             | timestamp | non-null                       |
 
-Represents the exercises and their position within the associated `workout_template`.
+Represents the `exercise_templates` and their position within the associated `workout_template`.
 
 ---
 
@@ -64,16 +65,16 @@ Represents the exercises and their position within the associated `workout_templ
 | name                  | varchar(255)            | non-null                   |
 | exercise_muscle       | exercise_muscle enum    | non-null                   |
 | exercise_resistance   | exercise_resistance enum| non-null                   |
-| is_default            | boolean                 | default: false, non-null  |
-| is_deleted            | boolean                 | default: false, non-null  |
+| is_default            | boolean                 | default: false, non-null   |
+| is_deleted            | boolean                 | default: false, non-null   |
 | created_at            | timestamp               | non-null                   |
 | updated_at            | timestamp               | non-null                   |
 
 *Example:* "Bench Press Template"
 
-`exercise_template` has many `set_templates`.
+`exercise_template` has many `set_templates`
 
-`exercise_template` can be part of many `workout_templates`.
+`exercise_template` has many `workout_templates` through `workout_exercise_templates`
 
 ---
 
@@ -83,12 +84,13 @@ Represents the exercises and their position within the associated `workout_templ
 |-----------------------|------------|--------------------------------|
 | id                    | integer    | primary key, non-null          |
 | exercise_template_id  | integer    | foreign key, non-null          |
-| reps                  | integer    | non-null                       |
-| weight                | decimal(4,1)| non-null                       |
+| goal_reps             | integer    | non-null                       |
+| weight                | decimal(4,1)| non-null                      |
 | position              | integer    | non-null                       |
 | created_at            | timestamp  | non-null                       |
 | updated_at            | timestamp  | non-null                       |
 
+Many `set_templates` belong to an `exercise_template`
 ---
 
 ### `workout_session`
@@ -104,9 +106,11 @@ Represents the exercises and their position within the associated `workout_templ
 | created_at        | timestamp  | non-null                               |
 | updated_at        | timestamp  | non-null                               |
 
-*Example:* "Push Day: Session 8/12/23"
+*Example:* "Push Day #42"
 
-`workout_session` has many `exercise_session_templates`.
+`workout_session` has many `exercise_session_templates`
+
+Many `workout_sessions` belong to a `workout_template`
 
 ---
 
@@ -121,6 +125,8 @@ Represents the exercises and their position within the associated `workout_templ
 | created_at              | timestamp | non-null                         |
 | updated_at              | timestamp | non-null                         |
 
+Serves as a bridge between a created `workout_session` and the generic `exercise_templates` that are part of an instance of a workout
+
 `workout_exercise_session` has many `exercise_session_sets`.
 
 ---
@@ -131,12 +137,14 @@ Represents the exercises and their position within the associated `workout_templ
 |-----------------------------|------------|----------------------------|
 | id                          | integer    | primary key, non-null      |
 | workout_session_exercise_id | integer    | foreign key, non-null      |
-| reps                        | integer    | non-null                   |
-| weight                      | decimal(4,1)| non-null                   |
+| goal_reps                   | integer    | non-null                   |
+| completed_reps              | integer    | non-null, default: 0       |
+| weight                      | decimal(4,1)| non-null                  |
 | position                    | integer    | non-null                   |
 | created_at                  | timestamp  | non-null                   |
 | updated_at                  | timestamp  | non-null                   |
 
+Create an `exercise_session_set` for the `workout_session_exercise` based on the associated `exercise_templates's` `set_templates`
 ---
 
 ## Enumerations
