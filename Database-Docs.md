@@ -17,7 +17,7 @@
 
 *Example:* "Bodybuilding Program"
 
-`program` has many `workout_templates`.
+`program` has many `workout_templates`
 
 ---
 
@@ -35,9 +35,9 @@
 
 *Example:* "Push Day"
 
-`workout_template` has many `exercise_templates`.
+`workout_template` has many `exercise_templates` through `workout_exercise_templates`
 
-`workout_template` has many `workout_sessions`.
+`workout_template` has many `workout_sessions`
 
 ---
 
