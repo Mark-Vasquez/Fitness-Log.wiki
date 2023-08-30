@@ -34,6 +34,7 @@ A `program` has many `workout_templates`
 | updated_at      | timestamp      | non-null                           |
 
 *Example:* "Chest Day"
+
 Many `workout_templates` belong to one `program`
 
 `workout_template` has many `exercise_templates` through `workout_exercise_templates`
