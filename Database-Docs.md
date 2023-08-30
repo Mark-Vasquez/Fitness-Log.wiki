@@ -147,7 +147,7 @@ Serves as a bridge between a created `workout_session` and the generic `exercise
 Create an `exercise_session_set` for the `workout_session_exercise` based on the associated `exercise_templates's` `set_templates`
 ---
 
-## Enumerations
+## Enums
 
 ### `exercise_muscle`
 
