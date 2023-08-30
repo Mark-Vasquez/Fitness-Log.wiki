@@ -33,7 +33,7 @@
 | created_at      | timestamp      | non-null                           |
 | updated_at      | timestamp      | non-null                           |
 
-*Example:* "Push Day"
+*Example:* "Chest Day"
 
 `workout_template` has many `exercise_templates` through `workout_exercise_templates`
 
