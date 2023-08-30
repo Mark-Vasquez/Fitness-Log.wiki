@@ -17,7 +17,7 @@
 
 *Example:* "Bodybuilding Program"
 
-`program` has many `workout_templates`
+* `program` has many `workout_templates`
 
 ---
 
