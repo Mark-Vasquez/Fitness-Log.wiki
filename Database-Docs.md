@@ -11,6 +11,7 @@
 | id              | integer        | primary key, non-null               |
 | name            | varchar(255)   | non-null                            |
 | schedule_days   | varchar(255)   | e.g., "Su,M,Tu,W,Th,F,Sa", non-null |
+| is_selected     | boolean        | default: false, non-null            |
 | is_deleted      | boolean        | default: false, non-null            |
 | created_at      | timestamp      | non-null                            |
 | updated_at      | timestamp      | non-null                            |
