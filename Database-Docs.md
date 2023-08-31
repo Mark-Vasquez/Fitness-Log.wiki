@@ -68,7 +68,10 @@ Represents the `exercise_templates` and their position within the associated `wo
 *Example:* "Bench Press Template"
 
 `exercise_template` has many `set_templates`
-`exercise_template` has many `workout_templates` through `workout_template_exercise`
+
+`exercise_template` has many `workout_templates`
+
+*Note:* Make sure to cascade delete the workout_template_exercises and set_templates associated
 
 ---
 
