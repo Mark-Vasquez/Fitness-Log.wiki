@@ -15,7 +15,7 @@
 | created_at      | timestamp      | non-null                            |
 | updated_at      | timestamp      | non-null                            |
 
-*Example:* "Push/Pull/Legs Split"
+*Example:* "Bodybuilding Program"
 
 A `program` has many `workout_templates`
 
@@ -32,7 +32,7 @@ A `program` has many `workout_templates`
 | created_at      | timestamp      | non-null                           |
 | updated_at      | timestamp      | non-null                           |
 
-*Example:* "Push Day"
+*Example:* "Chest Day"
 
 A `workout_template` has many `exercise_templates` through `workout_template_exercise`
 
@@ -101,7 +101,7 @@ Many `set_templates` belong to an `exercise_template`
 | created_at        | timestamp  | non-null                               |
 | updated_at        | timestamp  | non-null                               |
 
-*Example:* "Push Day: Session 8/12/23"
+*Example:* "Chest Day: Session 8/12/23"
 
 `workout_session` has many `workout_session_exercises`
 
