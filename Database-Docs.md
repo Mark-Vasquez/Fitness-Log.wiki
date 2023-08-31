@@ -108,6 +108,8 @@ Many `set_templates` belong to an `exercise_template`
 
 `workout_session` has many `workout_session_exercises`
 
+*Note:* Copies from the workout_template to create an instance of a workout
+
 ---
 
 ### `workout_session_exercise`
@@ -122,7 +124,10 @@ Many `set_templates` belong to an `exercise_template`
 | updated_at        | timestamp  | non-null                               |
 
 Many `workout_session_exercises` belong to a `workout_session`
+
 `workout_session_exercise` has many `workout_session_exercise_sets`
+
+*Note:* Copies from the exercise_template to create an instance of a exercise
 
 ---
 
@@ -134,12 +139,14 @@ Many `workout_session_exercises` belong to a `workout_session`
 | workout_session_exercise_id | integer    | foreign key, non-null      |
 | goal_reps                   | integer    | non-null                   |
 | completed_reps              | integer    | default: 0                 |
-| weight                      | decimal(4,1)| non-null                   |
+| weight                      | decimal(4,1)| non-null                  |
 | position                    | integer    | non-null                   |
 | created_at                  | timestamp  | non-null                   |
 | updated_at                  | timestamp  | non-null                   |
 
 Many `workout_session_exercise_sets` belong to a `workout_session_exercise`
+
+*Note:* Copies from the set_template to create an instance of a set
 
 ---
 
