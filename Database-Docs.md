@@ -49,7 +49,7 @@ A `workout_template` has many `exercise_templates` through `workout_template_exe
 | created_at             | timestamp | non-null                       |
 | updated_at             | timestamp | non-null                       |
 
-Represents the `exercise_templates` and their position within the associated `workout_template`.
+Represents the template exercises and their position within the associated workout_template
 
 ---
 
