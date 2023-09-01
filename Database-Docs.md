@@ -12,6 +12,7 @@
 | name            | varchar(255)   | non-null                            |
 | schedule_days   | varchar(255)   | e.g., "Su,Mo,Tu,We,Th,Fr,Sa", non-null |
 | is_selected     | boolean        | default: false, non-null            |
+| rest_duration_seconds | integer        | default: 90, non-null            |
 | created_at      | timestamp      | non-null                            |
 | updated_at      | timestamp      | non-null                            |
 
