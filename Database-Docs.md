@@ -176,5 +176,4 @@ Many `workout_session_exercise_sets` belong to a `workout_session_exercise`
 
 ## Schema Visualization
 
-<img width="964" alt="Screenshot 2023-09-01 at 3 46 40 AM" src="https://github.com/Mark-Vasquez/Fitness-Log/assets/77997367/a66e3362-40c4-4a49-ba79-041af253860d">
-
+<img width="1142" alt="Screenshot 2023-09-01 at 5 24 34 AM" src="https://github.com/Mark-Vasquez/Fitness-Log/assets/77997367/f33bfcf7-a391-40e1-9243-b578f5660165">
