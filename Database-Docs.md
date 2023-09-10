@@ -43,7 +43,7 @@ A `workout_template` has many `exercise_templates` through `workout_template_exe
 
 | Column Name            | Data Type | Details                        |
 |------------------------|-----------|--------------------------------|
-| id                     | integer   | primary key, non-null          |
+| [workout_template_id, position]| integer   | primary key, non-null  |
 | workout_template_id    | integer   | foreign key, non-null          |
 | exercise_template_id   | integer   | foreign key, non-null          |
 | position               | integer   | non-null                       |
