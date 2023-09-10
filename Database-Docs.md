@@ -83,7 +83,7 @@ Represents the template exercises and their position within the associated worko
 | id                    | integer    | primary key, non-null          |
 | exercise_template_id  | integer    | foreign key, non-null          |
 | goal_reps             | integer    | non-null                       |
-| weight                | decimal(4,1)| non-null                       |
+| weight_in_lbs         | integer    | non-null                       |
 | position              | integer    | non-null                       |
 | created_at            | timestamp  | non-null                       |
 | updated_at            | timestamp  | non-null                       |
@@ -140,7 +140,7 @@ Many `workout_session_exercises` belong to a `workout_session`
 | workout_session_exercise_id | integer    | foreign key, non-null      |
 | goal_reps                   | integer    | non-null                   |
 | completed_reps              | integer    | default: 0                 |
-| weight                      | decimal(4,1)| non-null                  |
+| weight_in_lbs               | integer    | non-null                  |
 | position                    | integer    | non-null                   |
 | created_at                  | timestamp  | non-null                   |
 | updated_at                  | timestamp  | non-null                   |
