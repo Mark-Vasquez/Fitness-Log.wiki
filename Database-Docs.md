@@ -12,7 +12,7 @@
 | name            | varchar(255)   | non-null                            |
 | schedule_days   | varchar(255)   | e.g., "Su,Mo,Tu,We,Th,Fr,Sa", non-null |
 | is_selected     | boolean        | default: false, non-null            |
-| rest_duration_seconds | integer        | default: 90, non-null            |
+| rest_duration_seconds | integer  | default: 90, non-null            |
 | created_at      | timestamp      | non-null                            |
 | updated_at      | timestamp      | non-null                            |
 
@@ -43,7 +43,7 @@ A `workout_template` has many `exercise_templates` through `workout_template_exe
 
 | Column Name            | Data Type | Details                        |
 |------------------------|-----------|--------------------------------|
-| [workout_template_id, position]| integer   | primary key, non-null  |
+| [workout_template_id, position]| integer   | composite primary key, non-null  |
 | workout_template_id    | integer   | foreign key, non-null          |
 | exercise_template_id   | integer   | foreign key, non-null          |
 | position               | integer   | non-null                       |
