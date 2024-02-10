@@ -105,7 +105,7 @@ Many `workout_template_exercise_set` belong to an `workout_template_exercise`
 
 `workout_session` has many `workout_session_exercises`
 
-*Note:* Copies from the workout_template to create an instance of a workout to save in history
+*Note:* Copies from the `workout_template` to create an instance of a workout to save in history
 
 ---
 
