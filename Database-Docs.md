@@ -35,7 +35,8 @@ A `program` has many `workout_templates`
 
 *Example:* "Chest Day"
 
-A `workout_template` has many `exercise_templates` through `workout_template_exercise`
+A `workout_template` has many `workout_template_exercise`
+A `workout_template` has many `workout_session`
 
 ---
 
@@ -43,14 +44,14 @@ A `workout_template` has many `exercise_templates` through `workout_template_exe
 
 | Column Name            | Data Type | Details                        |
 |------------------------|-----------|--------------------------------|
-| id                     | integer   | primary key, non-null  |
+| id                     | integer   | primary key, non-null          |
 | workout_template_id    | integer   | foreign key, non-null          |
-| exercise_template_id   | integer   | foreign key, non-null          |
+| name                   | varchar(255)| non-null                     |
 | position               | integer   | non-null                       |
 | created_at             | timestamp | non-null                       |
 | updated_at             | timestamp | non-null                       |
 
-Represents the template exercises and their position within the associated workout_template
+*Note:* Copies from the exercise_template to create its own exercise_template tailored with its own sets
 
 ---
 
@@ -68,27 +69,21 @@ Represents the template exercises and their position within the associated worko
 
 *Example:* "Bench Press Template"
 
-`exercise_template` has many `set_templates`
-
-`exercise_template` has many `workout_templates`
-
-*Note:* Make sure to cascade delete the workout_template_exercises and set_templates associated
-
 ---
 
-### `set_template`
+### `workout_template_exercise_set`
 
 | Column Name           | Data Type  | Details                        |
 |-----------------------|------------|--------------------------------|
 | id                    | integer    | primary key, non-null          |
-| exercise_template_id  | integer    | foreign key, non-null          |
+| workout_template_exercise_id  | integer    | foreign key, non-null  |
 | goal_reps             | integer    | non-null                       |
 | weight_in_lbs         | integer    | non-null                       |
 | position              | integer    | non-null                       |
 | created_at            | timestamp  | non-null                       |
 | updated_at            | timestamp  | non-null                       |
 
-Many `set_templates` belong to an `exercise_template`
+Many `workout_template_exercise_set` belong to an `workout_template_exercise`
 
 ---
 
@@ -97,7 +92,8 @@ Many `set_templates` belong to an `exercise_template`
 | Column Name       | Data Type  | Details                                |
 |-------------------|------------|----------------------------------------|
 | id                | integer    | primary key, non-null                  |
-| name              | varchar(255) | non-null                              |
+| workout_template_id    | integer   | foreign key, non-null              |
+| name              | varchar(255) | non-null                             |
 | is_completed      | boolean    | default: false, non-null               |
 | duration_minutes  | integer    | default: null                          |
 | started_at        | timestamp  | default: null                          |
@@ -109,7 +105,7 @@ Many `set_templates` belong to an `exercise_template`
 
 `workout_session` has many `workout_session_exercises`
 
-*Note:* Copies from the workout_template to create an instance of a workout
+*Note:* Copies from the workout_template to create an instance of a workout to save in history
 
 ---
 
