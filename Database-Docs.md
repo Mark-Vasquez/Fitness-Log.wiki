@@ -51,7 +51,7 @@ A `workout_template` has many `workout_session`
 | created_at             | timestamp | non-null                       |
 | updated_at             | timestamp | non-null                       |
 
-*Note:* Copies from the exercise_template to create its own exercise_template tailored with its own sets
+*Note:* Copies from the `exercise_template` to create its own exercise_template tailored with its own sets
 
 ---
 
