@@ -35,7 +35,7 @@ A `program` has many `workout_templates`
 
 *Example:* "Chest Day"
 
-A `workout_template` has many `workout_template_exercise`
+A `workout_template` has many `workout_template_exercise`\
 A `workout_template` has many `workout_session`
 
 ---
